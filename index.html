@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Pacifico&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            background-color: #ffe6e9;
+            /* Light pink bg */
+            font-family: 'Nunito', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            /* Prevent scrolling */
+            /* Background pattern */
+            background-image: radial-gradient(#ffb7b2 15%, transparent 16%), radial-gradient(#ffb7b2 15%, transparent 16%);
+            background-size: 60px 60px;
+            background-position: 0 0, 30px 30px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(255, 105, 180, 0.3);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            position: relative;
+            border: 4px solid #ffb6c1;
+            /* Smooth transition for height changes */
+            transition: all 0.3s ease;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: #d32f2f;
+            font-size: 2rem;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        p {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        img.sticker {
+            width: 160px;
+            height: 160px;
+            object-fit: contain;
+            /* Ensures the gif isn't cut off */
+            margin-bottom: 15px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+            font-weight: bold;
+        }
+
+        .btn-yes {
+            background-color: #ff0000;
+            color: white;
+            box-shadow: 0 4px 10px rgba(255, 0, 0, 0.3);
+        }
+
+        .btn-no {
+            background-color: #0000ff;
+            color: white;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+        }
+
+        /* Inputs */
+        input[type="text"] {
+            padding: 12px;
+            border-radius: 10px;
+            border: 2px solid #ffb6c1;
+            width: 80%;
+            margin-bottom: 15px;
+            font-family: inherit;
+        }
+
+        /* Gift Grid */
+        .gift-grid {
+            display: flex;
+            justify-content: space-around;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .gift-box {
+            background: #fff0f3;
+            padding: 15px;
+            border-radius: 15px;
+            cursor: pointer;
+            border: 2px solid #ffb6c1;
+            transition: 0.3s;
+            width: 30%;
+        }
+
+        .gift-box:hover {
+            background: #ffc1cc;
+            transform: translateY(-5px);
+        }
+
+        /* Letter Styling */
+        .letter-content {
+            background: #fffbea;
+            padding: 20px;
+            border: 2px dashed #ffa500;
+            text-align: left;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            line-height: 1.6;
+        }
+
+        /* Utility to hide pages */
+        .hidden {
+            display: none;
+        }
+
+        /* Funny Buttons for Page 2 */
+        #btn-yes-huge {
+            font-size: 1.5rem;
+            padding: 15px 40px;
+        }
+
+        #btn-no-tiny {
+            font-size: 0.7rem;
+            padding: 5px 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container" id="page1">
+        <img src="assets/rose.gif" class="sticker" alt="Shy Bear">
+        <h1>Will you be mine 🥺?</h1>
+        <p>I really like you...</p>
+        <div class="btn-group">
+            <button class="btn-yes" onclick="nextPage('page2')">YES</button>
+            <button class="btn-no" onmouseover="moveButton(this)" onclick="moveButton(this)">NO</button>
+        </div>
+    </div>
+
+    <div class="container hidden" id="page2">
+        <img src="assets/fly.gif" class="sticker" alt="Angry Bear">
+        <h1>Are You Sure 😡?</h1>
+        <p>Think carefully before clicking No!</p>
+        <div class="btn-group">
+            <button class="btn-yes" id="btn-yes-huge" onclick="nextPage('page3')">YES</button>
+            <button class="btn-no" id="btn-no-tiny" onclick="alert('I told you not to click this!')">NO</button>
+        </div>
+    </div>
+
+    <div class="container hidden" id="page3">
+        <img src="assets/glasses.gif" class="sticker" alt="Crying Bear">
+        <h1>Think again 😭</h1>
+        <p>You are breaking my heart...</p>
+        <div class="btn-group">
+            <button class="btn-yes" onclick="nextPage('page4')">YES</button>
+            <button class="btn-no" onmouseover="moveButton(this)">NO</button>
+        </div>
+    </div>
+
+    <div class="container hidden" id="page4">
+        <img src="assets/kiss.gif" class="sticker" alt="Happy Kiss">
+        <h1>Happy Valentine Day Baby! 💍</h1>
+        <p>Yay! I love you so much!</p>
+        <button class="btn-yes" onclick="nextPage('page5')">Next ❤️</button>
+    </div>
+
+    <div class="container hidden" id="page5">
+        <img src="https://media.tenor.com/F0-kJ6rF3iAAAAAi/cat-cute.gif" class="sticker" alt="Cat Eating">
+        <h1>See This 🤧</h1>
+        <p>Tumko Gift Chaiye?</p>
+        <button class="btn-yes" style="width: 100%;" onclick="nextPage('page6')">YES</button>
+    </div>
+
+    <div class="container hidden" id="page6">
+        <h1>Something for You</h1>
+        <p>Pick a gift!</p>
+        <div class="gift-grid">
+            <!-- <div class="gift-box" onclick="nextPage('page7')">
+                <span style="font-size: 2rem;">🎁</span><br>Surprise
+            </div> -->
+            <div class="gift-box" onclick="nextPage('page7')">
+                <span style="font-size: 2rem;">💌</span><br>Love
+            </div>
+            <!-- <div class="gift-box" onclick="nextPage('page7')">
+                <span style="font-size: 2rem;">🍫</span><br>Sweet
+            </div> -->
+        </div>
+    </div>
+
+    <div class="container hidden" id="page7">
+        <img src="assets/rose.gif" class="sticker" alt="Thinking">
+        <h1>Quiz for you 😝</h1>
+        <p>What is my favorite food?</p>
+        <input type="text" id="q1-answer" placeholder="Type answer...">
+        <br>
+        <button class="btn-yes" onclick="nextPage('page8')">Submit</button>
+    </div>
+
+    <div class="container hidden" id="page8">
+        <img src="assets/fly.gif" class="sticker" alt="Dancing">
+        <h1>One last question...</h1>
+        <p>Where did we first meet?</p>
+        <div class="btn-group" style="flex-direction: column; gap: 10px;">
+            <button class="btn-no" style="background: #ffc1cc; color: black; width: 100%;"
+                onclick="nextPage('page9')">Jagadhatri pujo r math</button>
+            <button class="btn-no" style="background: #ffc1cc; color: black; width: 100%;"
+                onclick="nextPage('page9')">Simultola</button>
+            <button class="btn-no" style="background: #ffc1cc; color: black; width: 100%;" onclick="nextPage('page9')">Shatabdi Park
+</button>
+        </div>
+    </div>
+
+    <div class="container hidden" id="page9">
+        <h1>A Letter For You 🥺</h1>
+        <div class="letter-content">
+            <p><strong>Dearest Love,</strong></p>
+            <p>
+Happy Valentine's Day subho ❤ Ik ami tor upor sometimes onek besi harsh hye jai and ajob behave kori and I'm sorry for that but i love you the most in this world! 💗 You're very precious to me and I'll always always chosse yoh. Please be my valentines for the rest of our lives! ❤
+            </p>
+            <p>Forever yours, <br> <strong>Debolina❤️</strong></p>
+        </div>
+        <button class="btn-yes" onclick="restart()">Read Again ↺</button>
+    </div>
+
+    <script>
+
+        function nextPage(pageId) {
+            const pages = document.querySelectorAll('.container');
+            pages.forEach(page => page.classList.add('hidden'));
+
+            const nextPage = document.getElementById(pageId);
+            nextPage.classList.remove('hidden');
+        }
+
+        function moveButton(btn) {
+            const container = document.querySelector('.container:not(.hidden)');
+            const rect = container.getBoundingClientRect();
+
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth - 20);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight - 20);
+
+            btn.style.position = 'fixed';
+            btn.style.left = `${x}px`;
+            btn.style.top = `${y}px`;
+        }
+
+        function restart() {
+            const buttons = document.querySelectorAll('button');
+            buttons.forEach(btn => {
+                btn.style.position = 'static';
+            });
+            nextPage('page1');
+        }
+    </script>
+</body>
+
+</html>
